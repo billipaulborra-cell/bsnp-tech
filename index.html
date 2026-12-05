@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="BSNP Tech helps learners explore AI tools, electronics, programming and practical technology tutorials in English and Telugu.">
+  <meta name="theme-color" content="#071426">
+  <title>BSNP Tech — Learn Technology. Build Your Future.</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="BSNP Tech home"><span class="brand-mark">B</span><span>BSNP <b>TECH</b><small>LEARN · BUILD · GROW</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  <nav id="mainNav">
+    <a href="#home" data-en="Home" data-te="హోమ్">Home</a><a href="#tools" data-en="AI Tools" data-te="ఏఐ టూల్స్">AI Tools</a>
+    <a href="#ece" data-en="ECE Learning" data-te="ఈసీఈ అభ్యాసం">ECE Learning</a><a href="#coding" data-en="Coding" data-te="కోడింగ్">Coding</a>
+    <a href="#tutorials" data-en="Tutorials" data-te="ట్యుటోరియల్స్">Tutorials</a><a href="#about" data-en="About" data-te="మా గురించి">About</a>
+  </nav>
+  <button id="languageToggle" class="lang-btn" aria-label="Switch language">తెలుగు</button>
+</header>
+
+<main>
+<section class="hero section" id="home">
+  <div class="hero-copy">
+    <span class="eyebrow" data-en="YOUR FRIENDLY TECHNOLOGY HUB" data-te="మీ స్నేహపూర్వక టెక్నాలజీ వేదిక">YOUR FRIENDLY TECHNOLOGY HUB</span>
+    <h1 data-en="Learn Technology.<br><em>Build Your Future.</em>" data-te="టెక్నాలజీ నేర్చుకోండి.<br><em>మీ భవిష్యత్తును నిర్మించుకోండి.</em>">Learn Technology.<br><em>Build Your Future.</em></h1>
+    <p data-en="Explore useful AI tools, electronics concepts and beginner-friendly programming lessons — in English and Telugu." data-te="ఉపయోగకరమైన ఏఐ టూల్స్, ఎలక్ట్రానిక్స్ విషయాలు, ప్రారంభ స్థాయి ప్రోగ్రామింగ్ పాఠాలను ఇంగ్లీష్ మరియు తెలుగులో నేర్చుకోండి.">Explore useful AI tools, electronics concepts and beginner-friendly programming lessons — in English and Telugu.</p>
+    <div class="hero-actions"><a class="btn primary" href="#tools" data-en="Explore AI tools →" data-te="ఏఐ టూల్స్ చూడండి →">Explore AI tools →</a><a class="btn secondary" href="#ece" data-en="Start learning" data-te="నేర్చుకోవడం ప్రారంభించండి">Start learning</a></div>
+    <div class="trust-line"><span class="pulse"></span><span data-en="Practical learning for curious minds" data-te="ఆసక్తి ఉన్నవారి కోసం ప్రాక్టికల్ అభ్యాసం">Practical learning for curious minds</span></div>
+  </div>
+  <div class="hero-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core-card"><div class="core-icon">⌘</div><div class="core-title">BSNP<span>_TECH</span></div><div class="core-sub">AI · ECE · CODE</div><div class="code-lines"><i></i><i></i><i></i><i></i></div></div><span class="float-chip chip-ai">✦ AI TOOLS</span><span class="float-chip chip-code">&lt;/&gt; CODE</span><span class="float-chip chip-circuit">◈ CIRCUITS</span></div>
+</section>
+
+<section class="stats section compact">
+  <div><strong>01</strong><span data-en="Learn step by step" data-te="దశలవారీగా నేర్చుకోండి">Learn step by step</span></div>
+  <div><strong>02</strong><span data-en="Build practical skills" data-te="ప్రాక్టికల్ నైపుణ్యాలు పెంచుకోండి">Build practical skills</span></div>
+  <div><strong>03</strong><span data-en="Grow your knowledge" data-te="మీ జ్ఞానాన్ని పెంచుకోండి">Grow your knowledge</span></div>
+</section>
+
+<section class="section" id="tools">
+  <div class="section-heading"><div><span class="eyebrow">EXPLORE · CREATE · SAVE</span><h2 data-en="Useful AI & mini tools" data-te="ఉపయోగకరమైన ఏఐ మరియు చిన్న టూల్స్">Useful AI & mini tools</h2></div><p data-en="Simple browser-based utilities. No account or paid API required." data-te="సులభమైన బ్రౌజర్ టూల్స్. ఖాతా లేదా చెల్లింపు API అవసరం లేదు.">Simple browser-based utilities. No account or paid API required.</p></div>
+  <div class="tool-grid">
+    <article class="tool-card"><div class="tool-icon">Aa</div><h3 data-en="Word Counter" data-te="పదాల లెక్కింపు">Word Counter</h3><p data-en="Count words, characters and reading time." data-te="పదాలు, అక్షరాలు మరియు చదివే సమయాన్ని లెక్కించండి.">Count words, characters and reading time.</p><textarea id="wordInput" placeholder="Paste or type your text here..."></textarea><div class="metrics"><span><b id="wordCount">0</b> Words</span><span><b id="charCount">0</b> Characters</span><span><b id="readTime">0</b> min read</span></div></article>
+    <article class="tool-card"><div class="tool-icon">%</div><h3 data-en="Percentage Calculator" data-te="శాతం కాలిక్యులేటర్">Percentage Calculator</h3><p data-en="Find a percentage of any number." data-te="ఏ సంఖ్యలోనైనా శాతాన్ని కనుగొనండి.">Find a percentage of any number.</p><div class="input-row"><input id="percent" type="number" placeholder="Percentage (e.g. 20)"><input id="whole" type="number" placeholder="Number (e.g. 500)"></div><button class="btn primary full" id="calcPercent">Calculate</button><div class="result" id="percentResult" aria-live="polite">Your answer will appear here.</div></article>
+    <article class="tool-card"><div class="tool-icon">▤</div><h3 data-en="Text Case Converter" data-te="టెక్స్ట్ కేస్ కన్వర్టర్">Text Case Converter</h3><p data-en="Convert text to uppercase or lowercase." data-te="టెక్స్ట్‌ను పెద్ద లేదా చిన్న అక్షరాలుగా మార్చండి.">Convert text to uppercase or lowercase.</p><textarea id="caseInput" placeholder="Type text to convert..."></textarea><div class="button-row"><button class="btn secondary small" id="upperBtn">UPPERCASE</button><button class="btn secondary small" id="lowerBtn">lowercase</button><button class="btn secondary small" id="copyCase">Copy</button></div><div class="result" id="copyStatus" aria-live="polite">Your converted text appears above.</div></article>
+  </div>
+  <p class="disclaimer" data-en="These starter tools run locally in your browser. AI-powered features such as chat or summarization require a secure backend and an AI provider; never put private API keys in front-end code." data-te="ఈ ప్రారంభ టూల్స్ మీ బ్రౌజర్‌లోనే పనిచేస్తాయి. చాట్ లేదా సారాంశం వంటి ఏఐ ఫీచర్లకు సురక్షిత బ్యాకెండ్ మరియు ఏఐ ప్రొవైడర్ అవసరం. API కీలను వెబ్‌పేజీ కోడ్‌లో ఉంచవద్దు.">These starter tools run locally in your browser. AI-powered features such as chat or summarization require a secure backend and an AI provider; never put private API keys in front-end code.</p>
+</section>
+
+<section class="section alt-section" id="ece">
+  <div class="section-heading"><div><span class="eyebrow">ELECTRONICS & COMMUNICATION</span><h2 data-en="ECE learning corner" data-te="ఈసీఈ అభ్యాస విభాగం">ECE learning corner</h2></div><p data-en="Build strong fundamentals with clear, student-friendly explanations." data-te="సులభమైన విద్యార్థి-స్నేహపూర్వక వివరణలతో బలమైన పునాదులు నిర్మించుకోండి.">Build strong fundamentals with clear, student-friendly explanations.</p></div>
+  <div class="learning-grid">
+    <a class="learn-card" href="#tutorials"><span>01 / DIGITAL</span><h3>Digital Electronics</h3><p data-en="Logic gates, flip-flops, counters, K-maps and state machines." data-te="లాజిక్ గేట్లు, ఫ్లిప్-ఫ్లాప్స్, కౌంటర్లు, K-మ్యాప్స్ మరియు స్టేట్ మెషీన్లు.">Logic gates, flip-flops, counters, K-maps and state machines.</p><b>Explore →</b></a>
+    <a class="learn-card" href="#tutorials"><span>02 / CHIP DESIGN</span><h3>VLSI Basics</h3><p data-en="Learn semiconductor concepts, CMOS basics and digital design flow." data-te="సెమీకండక్టర్ అంశాలు, CMOS పునాదులు మరియు డిజిటల్ డిజైన్ ఫ్లో నేర్చుకోండి.">Learn semiconductor concepts, CMOS basics and digital design flow.</p><b>Explore →</b></a>
+    <a class="learn-card" href="#tutorials"><span>03 / HARDWARE</span><h3>Embedded Systems</h3><p data-en="Understand microcontrollers, sensors, C programming and interfacing." data-te="మైక్రోకంట్రోలర్లు, సెన్సార్లు, C ప్రోగ్రామింగ్ మరియు ఇంటర్‌ఫేసింగ్ తెలుసుకోండి.">Understand microcontrollers, sensors, C programming and interfacing.</p><b>Explore →</b></a>
+  </div>
+</section>
+
+<section class="section" id="coding">
+  <div class="section-heading"><div><span class="eyebrow">START SMALL · KEEP BUILDING</span><h2 data-en="Programming for everyone" data-te="అందరికీ ప్రోగ్రామింగ్">Programming for everyone</h2></div><p data-en="Begin with fundamentals, practise consistently and publish your projects." data-te="మౌలిక అంశాలతో ప్రారంభించి, నిరంతరం సాధన చేసి, మీ ప్రాజెక్టులను ప్రచురించండి.">Begin with fundamentals, practise consistently and publish your projects.</p></div>
+  <div class="code-grid">
+    <article class="code-card"><div class="code-top"><span>PYTHON</span><span class="tag">BEGINNER</span></div><h3>Print your first message</h3><pre><code>message = "Hello, BSNP Tech!"
+print(message)</code></pre><button class="copy-code" data-copy='message = "Hello, BSNP Tech!"\nprint(message)'>Copy code</button><p data-en="Learn variables, conditions, loops, functions and small projects." data-te="వేరియబుల్స్, కండిషన్స్, లూప్స్, ఫంక్షన్స్ మరియు చిన్న ప్రాజెక్టులు నేర్చుకోండి.">Learn variables, conditions, loops, functions and small projects.</p></article>
+    <article class="code-card"><div class="code-top"><span>C LANGUAGE</span><span class="tag">BEGINNER</span></div><h3>Your first C program</h3><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+  printf("Hello, BSNP Tech!");
+  return 0;
+}</code></pre><button class="copy-code" data-copy='#include &lt;stdio.h&gt;\nint main(void) {\n  printf("Hello, BSNP Tech!");\n  return 0;\n}'>Copy code</button><p data-en="Practise data types, operators, arrays, pointers and functions." data-te="డేటా టైప్స్, ఆపరేటర్లు, అరేలు, పాయింటర్లు మరియు ఫంక్షన్స్ సాధన చేయండి.">Practise data types, operators, arrays, pointers and functions.</p></article>
+  </div>
+</section>
+
+<section class="section alt-section" id="tutorials">
+  <div class="section-heading"><div><span class="eyebrow">LATEST LEARNING PATHS</span><h2 data-en="Tutorials & resources" data-te="ట్యుటోరియల్స్ మరియు వనరులు">Tutorials & resources</h2></div><p data-en="Add your original articles and project guides here as you publish them." data-te="మీరు ప్రచురించే అసలైన వ్యాసాలు మరియు ప్రాజెక్ట్ గైడ్‌లను ఇక్కడ జోడించండి.">Add your original articles and project guides here as you publish them.</p></div>
+  <div class="article-grid">
+    <article class="article-card"><span class="article-label">ECE · FUNDAMENTALS</span><h3>What is a flip-flop?</h3><p data-en="A beginner's introduction to a basic memory element in digital electronics." data-te="డిజిటల్ ఎలక్ట్రానిక్స్‌లో ప్రాథమిక మెమరీ ఎలిమెంట్ అయిన ఫ్లిప్-ఫ్లాప్ పరిచయం.">A beginner's introduction to a basic memory element in digital electronics.</p><a href="mailto:hello@bsnptech.example?subject=Flip-flop%20tutorial" class="text-link">Suggest this tutorial →</a></article>
+    <article class="article-card"><span class="article-label">PROGRAMMING · C</span><h3>Understand loops in C</h3><p data-en="Learn for, while and do-while loops with simple examples." data-te="సులభమైన ఉదాహరణలతో for, while మరియు do-while లూప్స్ నేర్చుకోండి.">Learn for, while and do-while loops with simple examples.</p><a href="mailto:hello@bsnptech.example?subject=C%20loops%20tutorial" class="text-link">Suggest this tutorial →</a></article>
+    <article class="article-card"><span class="article-label">AI · PRODUCTIVITY</span><h3>How to use AI responsibly</h3><p data-en="Verify outputs, protect personal data and use AI as a learning assistant." data-te="ఫలితాలను ధృవీకరించండి, వ్యక్తిగత డేటాను రక్షించండి మరియు ఏఐని అభ్యాస సహాయకుడిగా ఉపయోగించండి.">Verify outputs, protect personal data and use AI as a learning assistant.</p><a href="mailto:hello@bsnptech.example?subject=AI%20tutorial" class="text-link">Suggest this tutorial →</a></article>
+  </div>
+</section>
+
+<section class="cta section"><div><span class="eyebrow">KEEP LEARNING</span><h2 data-en="Have a topic in mind?" data-te="మీకు ఏదైనా విషయం గురించి తెలుసుకోవాలనుందా?">Have a topic in mind?</h2><p data-en="Tell us what you want to learn next. Your suggestion can shape a future BSNP Tech tutorial." data-te="తర్వాత ఏమి నేర్చుకోవాలనుకుంటున్నారో మాకు తెలియజేయండి. మీ సూచన భవిష్యత్తు ట్యుటోరియల్‌కు ఉపయోగపడుతుంది.">Tell us what you want to learn next. Your suggestion can shape a future BSNP Tech tutorial.</p></div><a class="btn primary" href="mailto:hello@bsnptech.example?subject=BSNP%20Tech%20topic%20suggestion">Send a suggestion ↗</a></section>
+</main>
+
+<footer id="about">
+  <div class="footer-main"><div><a class="brand" href="#home"><span class="brand-mark">B</span><span>BSNP <b>TECH</b><small>LEARN · BUILD · GROW</small></span></a><p data-en="Making technology easier to understand, one lesson at a time." data-te="ప్రతి పాఠంతో టెక్నాలజీని సులభంగా అర్థం చేసుకునేలా చేయడం.">Making technology easier to understand, one lesson at a time.</p></div>
+  <div><h4>Explore</h4><a href="#tools">AI Tools</a><a href="#ece">ECE Learning</a><a href="#coding">Programming</a><a href="#tutorials">Tutorials</a></div>
+  <div><h4>Information</h4><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="disclosure.html">Affiliate Disclosure</a><a href="contact.html">Contact</a></div></div>
+  <div class="footer-bottom"><span>© <span id="year"></span> BSNP Tech. All rights reserved.</span><span>Built for curious minds.</span></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/script.js"></script>
+</body></html>
