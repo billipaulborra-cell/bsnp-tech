@@ -159,29 +159,30 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // Free Text Summarizer
-document.addEventListener("DOMContentLoaded", function () {
-  const input = document.getElementById("summaryInput");
-  const length = document.getElementById("summaryLength");
-  const button = document.getElementById("summarizeBtn");
-  const result = document.getElementById("summaryResult");
-  const copyButton = document.getElementById("copySummary");
 
-  if (!input || !length || !button || !result || !copyButton) return;
+// Free Text Summarizer
+const summaryInput = document.getElementById("summaryInput");
+const summaryLength = document.getElementById("summaryLength");
+const summarizeBtn = document.getElementById("summarizeBtn");
+const summaryResult = document.getElementById("summaryResult");
+const copySummary = document.getElementById("copySummary");
 
-  let summaryText = "";
+let summaryText = "";
 
-  button.addEventListener("click", function () {
-    const text = input.value.trim();
+if (summaryInput && summarizeBtn && summaryResult && summaryLength && copySummary) {
+
+  summarizeBtn.addEventListener("click", function () {
+    const text = summaryInput.value.trim();
 
     if (!text) {
-      result.textContent = "Please paste some text first.";
+      summaryResult.textContent = "Please paste some text first.";
       return;
     }
 
     const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
 
     if (sentences.length < 2) {
-      result.textContent = "Please enter at least two sentences.";
+      summaryResult.textContent = "Please enter at least two sentences.";
       return;
     }
 
@@ -197,20 +198,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const scored = sentences.map((sentence, index) => {
       const sentenceWords = sentence.toLowerCase().match(/\b[a-z0-9]+\b/g) || [];
       const score = sentenceWords.reduce(
-        (total, word) => total + (frequency[word] || 0),
-        0
+        (total, word) => total + (frequency[word] || 0), 0
       );
 
       return { sentence: sentence.trim(), index, score };
     });
 
-    const ratio = {
-      short: 0.25,
-      medium: 0.45,
-      long: 0.65
-    }[length.value];
-
-    const count = Math.max(1, Math.ceil(sentences.length * ratio));
+    const ratios = { short: 0.25, medium: 0.45, long: 0.65 };
+    const count = Math.max(
+      1,
+      Math.ceil(sentences.length * ratios[summaryLength.value])
+    );
 
     summaryText = scored
       .sort((a, b) => b.score - a.score)
@@ -219,21 +217,20 @@ document.addEventListener("DOMContentLoaded", function () {
       .map(item => item.sentence)
       .join(" ");
 
-    result.textContent = summaryText;
+    summaryResult.textContent = summaryText;
   });
 
-  copyButton.addEventListener("click", async function () {
+  copySummary.addEventListener("click", async function () {
     if (!summaryText) {
-      result.textContent = "Generate a summary first.";
+      summaryResult.textContent = "Generate a summary first.";
       return;
     }
 
     try {
       await navigator.clipboard.writeText(summaryText);
-      copyButton.textContent = "Copied!";
+      copySummary.textContent = "Copied!";
     } catch (error) {
-      result.textContent = summaryText + "\n\nPlease copy manually.";
+      summaryResult.textContent = summaryText + " (Copy manually.)";
     }
   });
-});
-
+}
