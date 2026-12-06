@@ -108,12 +108,15 @@ if (menuToggle && mainNav) {
 
 
 // QR Code Generator
-const qrInput = document.getElementById("qrInput");
-const generateQR = document.getElementById("generateQR");
-const qrResult = document.getElementById("qrResult");
-const downloadQR = document.getElementById("downloadQR");
 
-if (qrInput && generateQR && qrResult && downloadQR) {
+document.addEventListener("DOMContentLoaded", function () {
+  const qrInput = document.getElementById("qrInput");
+  const generateQR = document.getElementById("generateQR");
+  const qrResult = document.getElementById("qrResult");
+  const downloadQR = document.getElementById("downloadQR");
+
+  if (!qrInput || !generateQR || !qrResult || !downloadQR) return;
+
   generateQR.addEventListener("click", function () {
     const value = qrInput.value.trim();
 
@@ -124,7 +127,7 @@ if (qrInput && generateQR && qrResult && downloadQR) {
     }
 
     if (typeof QRCode === "undefined") {
-      qrResult.textContent = "QR library not loaded. Please check your internet connection.";
+      qrResult.textContent = "QR library not loaded. Refresh and try again.";
       downloadQR.hidden = true;
       return;
     }
@@ -144,12 +147,7 @@ if (qrInput && generateQR && qrResult && downloadQR) {
   downloadQR.addEventListener("click", function () {
     const canvas = qrResult.querySelector("canvas");
     const img = qrResult.querySelector("img");
-
-    const url = canvas
-      ? canvas.toDataURL("image/png")
-      : img
-        ? img.src
-        : null;
+    const url = canvas ? canvas.toDataURL("image/png") : img ? img.src : null;
 
     if (!url) return;
 
@@ -158,5 +156,4 @@ if (qrInput && generateQR && qrResult && downloadQR) {
     link.download = "bsnp-tech-qr.png";
     link.click();
   });
-}
-
+});
