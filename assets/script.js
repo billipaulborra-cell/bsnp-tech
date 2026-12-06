@@ -157,3 +157,83 @@ document.addEventListener("DOMContentLoaded", function () {
     link.click();
   });
 });
+
+// Free Text Summarizer
+document.addEventListener("DOMContentLoaded", function () {
+  const input = document.getElementById("summaryInput");
+  const length = document.getElementById("summaryLength");
+  const button = document.getElementById("summarizeBtn");
+  const result = document.getElementById("summaryResult");
+  const copyButton = document.getElementById("copySummary");
+
+  if (!input || !length || !button || !result || !copyButton) return;
+
+  let summaryText = "";
+
+  button.addEventListener("click", function () {
+    const text = input.value.trim();
+
+    if (!text) {
+      result.textContent = "Please paste some text first.";
+      return;
+    }
+
+    const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+
+    if (sentences.length < 2) {
+      result.textContent = "Please enter at least two sentences.";
+      return;
+    }
+
+    const words = text.toLowerCase().match(/\b[a-z0-9]+\b/g) || [];
+    const frequency = {};
+
+    words.forEach(word => {
+      if (word.length > 3) {
+        frequency[word] = (frequency[word] || 0) + 1;
+      }
+    });
+
+    const scored = sentences.map((sentence, index) => {
+      const sentenceWords = sentence.toLowerCase().match(/\b[a-z0-9]+\b/g) || [];
+      const score = sentenceWords.reduce(
+        (total, word) => total + (frequency[word] || 0),
+        0
+      );
+
+      return { sentence: sentence.trim(), index, score };
+    });
+
+    const ratio = {
+      short: 0.25,
+      medium: 0.45,
+      long: 0.65
+    }[length.value];
+
+    const count = Math.max(1, Math.ceil(sentences.length * ratio));
+
+    summaryText = scored
+      .sort((a, b) => b.score - a.score)
+      .slice(0, count)
+      .sort((a, b) => a.index - b.index)
+      .map(item => item.sentence)
+      .join(" ");
+
+    result.textContent = summaryText;
+  });
+
+  copyButton.addEventListener("click", async function () {
+    if (!summaryText) {
+      result.textContent = "Generate a summary first.";
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      copyButton.textContent = "Copied!";
+    } catch (error) {
+      result.textContent = summaryText + "\n\nPlease copy manually.";
+    }
+  });
+});
+
