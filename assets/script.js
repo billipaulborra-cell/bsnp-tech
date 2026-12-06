@@ -81,13 +81,15 @@ document.addEventListener("DOMContentLoaded", function () {
       $("languageToggle").textContent = telugu ? "English" : "తెలుగు";
     });
   }
+// Mobile navigation
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
 
-  // Mobile navigation
-  if ($("menuToggle")) {
-    $("menuToggle").addEventListener("click", function () {
-      $("mainNav").classList.toggle("open");
-    });
-  }
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", function () {
+    mainNav.classList.toggle("open");
+  });
+                                         }
 
   // Copy programming examples
   document.querySelectorAll("[data-copy]").forEach((button) => {
