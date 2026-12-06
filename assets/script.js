@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Mobile navigation
   if ($("menuToggle")) {
     $("menuToggle").addEventListener("click", function () {
-      $("mainNav").classList.toggle("active");
+      $("mainNav").classList.toggle("open");
     });
   }
 
