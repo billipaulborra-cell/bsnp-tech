@@ -105,3 +105,58 @@ if (menuToggle && mainNav) {
 
   console.log("BSNP Tech tools initialized!");
 });
+
+
+// QR Code Generator
+const qrInput = document.getElementById("qrInput");
+const generateQR = document.getElementById("generateQR");
+const qrResult = document.getElementById("qrResult");
+const downloadQR = document.getElementById("downloadQR");
+
+if (qrInput && generateQR && qrResult && downloadQR) {
+  generateQR.addEventListener("click", function () {
+    const value = qrInput.value.trim();
+
+    if (!value) {
+      qrResult.textContent = "Please enter text or a URL.";
+      downloadQR.hidden = true;
+      return;
+    }
+
+    if (typeof QRCode === "undefined") {
+      qrResult.textContent = "QR library not loaded. Please check your internet connection.";
+      downloadQR.hidden = true;
+      return;
+    }
+
+    qrResult.innerHTML = "";
+
+    new QRCode(qrResult, {
+      text: value,
+      width: 200,
+      height: 200,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    downloadQR.hidden = false;
+  });
+
+  downloadQR.addEventListener("click", function () {
+    const canvas = qrResult.querySelector("canvas");
+    const img = qrResult.querySelector("img");
+
+    const url = canvas
+      ? canvas.toDataURL("image/png")
+      : img
+        ? img.src
+        : null;
+
+    if (!url) return;
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "bsnp-tech-qr.png";
+    link.click();
+  });
+}
+
