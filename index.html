@@ -42,7 +42,23 @@
   <div class="tool-grid">
     <article class="tool-card"><div class="tool-icon">Aa</div><h3 data-en="Word Counter" data-te="పదాల లెక్కింపు">Word Counter</h3><p data-en="Count words, characters and reading time." data-te="పదాలు, అక్షరాలు మరియు చదివే సమయాన్ని లెక్కించండి.">Count words, characters and reading time.</p><textarea id="wordInput" placeholder="Paste or type your text here..."></textarea><div class="metrics"><span><b id="wordCount">0</b> Words</span><span><b id="charCount">0</b> Characters</span><span><b id="readTime">0</b> min read</span></div></article>
     <article class="tool-card"><div class="tool-icon">%</div><h3 data-en="Percentage Calculator" data-te="శాతం కాలిక్యులేటర్">Percentage Calculator</h3><p data-en="Find a percentage of any number." data-te="ఏ సంఖ్యలోనైనా శాతాన్ని కనుగొనండి.">Find a percentage of any number.</p><div class="input-row"><input id="percent" type="number" placeholder="Percentage (e.g. 20)"><input id="whole" type="number" placeholder="Number (e.g. 500)"></div><button class="btn primary full" id="calcPercent">Calculate</button><div class="result" id="percentResult" aria-live="polite">Your answer will appear here.</div></article>
-    <article class="tool-card"><div class="tool-icon">▤</div><h3 data-en="Text Case Converter" data-te="టెక్స్ట్ కేస్ కన్వర్టర్">Text Case Converter</h3><p data-en="Convert text to uppercase or lowercase." data-te="టెక్స్ట్‌ను పెద్ద లేదా చిన్న అక్షరాలుగా మార్చండి.">Convert text to uppercase or lowercase.</p><textarea id="caseInput" placeholder="Type text to convert..."></textarea><div class="button-row"><button class="btn secondary small" id="upperBtn">UPPERCASE</button><button class="btn secondary small" id="lowerBtn">lowercase</button><button class="btn secondary small" id="copyCase">Copy</button></div><div class="result" id="copyStatus" aria-live="polite">Your converted text appears above.</div></article>
+    <article class="tool-card"><div class="tool-icon">▤</div><h3 data-en="Text Case Converter" data-te="టెక్స్ట్ కేస్ కన్వర్టర్">Text Case Converter</h3><p data-en="Convert text to uppercase or lowercase." data-te="టెక్స్ట్‌ను పెద్ద లేదా చిన్న అక్షరాలుగా మార్చండి.">Convert text to uppercase or lowercase.</p><textarea id="caseInput" placeholder="Type text to convert..."></textarea><div class="button-row"><button class="btn secondary small" id="upperBtn">UPPERCASE</button><button class="btn secondary small" id="lowerBtn">lowercase</button><button class="btn secondary small" id="copyCase">Copy</button></div><div class="result" id="copyStatus" aria-live="polite">Your converted text appears above.</div></article><article class="tool-card">
+  <div class="tool-icon">▦</div>
+  <h3>QR Code Generator</h3>
+  <p>Create QR codes from text or website links.</p>
+
+  <input type="text" id="qrInput" placeholder="Enter text or URL">
+
+  <button class="btn primary full" id="generateQR">
+    Generate QR Code
+  </button>
+
+  <div id="qrResult" class="result"></div>
+
+  <button class="btn secondary full" id="downloadQR" hidden>
+    Download QR Code
+  </button>
+    </article>
   </div>
   <p class="disclaimer" data-en="These starter tools run locally in your browser. AI-powered features such as chat or summarization require a secure backend and an AI provider; never put private API keys in front-end code." data-te="ఈ ప్రారంభ టూల్స్ మీ బ్రౌజర్‌లోనే పనిచేస్తాయి. చాట్ లేదా సారాంశం వంటి ఏఐ ఫీచర్లకు సురక్షిత బ్యాకెండ్ మరియు ఏఐ ప్రొవైడర్ అవసరం. API కీలను వెబ్‌పేజీ కోడ్‌లో ఉంచవద్దు.">These starter tools run locally in your browser. AI-powered features such as chat or summarization require a secure backend and an AI provider; never put private API keys in front-end code.</p>
 </section>
