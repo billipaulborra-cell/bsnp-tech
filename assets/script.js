@@ -1,4 +1,5 @@
 
+
 document.addEventListener("DOMContentLoaded", function () {
   const $ = (id) => document.getElementById(id);
 
@@ -233,4 +234,48 @@ if (summaryInput && summarizeBtn && summaryResult && summaryLength && copySummar
       summaryResult.textContent = summaryText + " (Copy manually.)";
     }
   });
+}
+
+// BSNP Tech HTML/CSS Playground
+
+const htmlEditor = document.getElementById("htmlEditor");
+const cssEditor = document.getElementById("cssEditor");
+const runPlayground = document.getElementById("runPlayground");
+const resetPlayground = document.getElementById("resetPlayground");
+const playgroundPreview = document.getElementById("playgroundPreview");
+
+if (htmlEditor && cssEditor && runPlayground && resetPlayground && playgroundPreview) {
+
+  const defaultHTML = htmlEditor.value;
+  const defaultCSS = cssEditor.value;
+
+  function runCode() {
+    const html = htmlEditor.value;
+    const css = cssEditor.value;
+
+    const previewDocument = `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>${css}</style>
+      </head>
+      <body>
+        ${html}
+      </body>
+      </html>
+    `;
+
+    playgroundPreview.srcdoc = previewDocument;
+  }
+
+  runPlayground.addEventListener("click", runCode);
+
+  resetPlayground.addEventListener("click", function () {
+    htmlEditor.value = defaultHTML;
+    cssEditor.value = defaultCSS;
+    runCode();
+  });
+
+  runCode();
 }
