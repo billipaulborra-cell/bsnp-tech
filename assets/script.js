@@ -234,6 +234,7 @@ if (summaryInput && summarizeBtn && summaryResult && summaryLength && copySummar
       summaryResult.textContent = summaryText + " (Copy manually.)";
     }
   });
+}
 
 // BSNP Tech HTML/CSS Playground
 
