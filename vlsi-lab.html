@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSNP Tech | VLSI Practical Lab</title>
+<style>
+:root {
+  --bg:#071426;
+  --panel:#0e2038;
+  --panel2:#132945;
+  --cyan:#51d7e8;
+  --blue:#4388ff;
+  --text:#edf5ff;
+  --muted:#9aacc4;
+  --border:#243c59;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+header{
+  padding:17px 6%;
+  background:#091a30;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:21px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+header a{color:var(--muted);text-decoration:none;font-size:13px}
+.hero{
+  padding:55px 6% 35px;
+  text-align:center;
+  background:radial-gradient(ellipse at top,#17385b,#071426 70%);
+}
+.tag{
+  color:var(--cyan);
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+h1{font-size:clamp(29px,6vw,48px);margin:12px 0}
+.hero p{color:var(--muted);max-width:600px;margin:auto}
+.container{max-width:1000px;margin:auto;padding:25px 5% 60px}
+.section-title{font-size:23px;margin:25px 0 15px}
+.section-title span{color:var(--cyan)}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:18px;
+}
+.card h2,.card h3{margin-top:0}
+.muted{color:var(--muted)}
+select{
+  width:100%;
+  padding:13px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:9px;
+  color:white;
+  font-size:16px;
+  margin:10px 0 18px;
+}
+.switches{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.switch-box{
+  text-align:center;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px 10px;
+}
+.switch-box p{margin:0 0 10px;color:var(--muted)}
+.switch{
+  width:64px;
+  height:34px;
+  border:0;
+  border-radius:30px;
+  background:#45566c;
+  padding:4px;
+  cursor:pointer;
+}
+.switch span{
+  display:block;
+  width:26px;
+  height:26px;
+  background:white;
+  border-radius:50%;
+  transition:.2s;
+}
+.switch.on{background:#16a6bc}
+.switch.on span{transform:translateX(30px)}
+.switch-value{font-size:22px;font-weight:bold;color:var(--cyan)}
+.output{
+  text-align:center;
+  padding:22px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-top:15px;
+}
+.led{
+  width:36px;height:36px;border-radius:50%;
+  background:#344458;
+  margin:10px auto;
+  box-shadow:0 0 0 transparent;
+}
+.led.on{
+  background:#35f59a;
+  box-shadow:0 0 22px #35f59a;
+}
+.output-value{font-size:30px;font-weight:bold}
+.formula{
+  color:var(--cyan);
+  font-size:21px;
+  font-weight:bold;
+  margin:8px 0;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  text-align:center;
+  font-size:14px;
+}
+th,td{padding:12px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--cyan);background:var(--panel2)}
+.highlight{color:#35f59a;font-weight:bold}
+.gate-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  gap:10px;
+}
+.gate-item{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  text-align:center;
+}
+.gate-item strong{color:var(--cyan)}
+.info{
+  border-left:3px solid var(--cyan);
+  padding:12px 15px;
+  background:var(--panel2);
+  border-radius:5px;
+  color:var(--muted);
+}
+button:focus-visible,select:focus-visible,a:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
+footer{
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:500px){
+  .container{padding-left:4%;padding-right:4%}
+  .card{padding:15px}
+  th,td{padding:10px 5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BSNP <span>TECH</span></div>
+  <a href="index.html">← Back to Home</a>
+</header>
+
+<section class="hero">
+  <div class="tag">BSNP PRACTICAL LAB</div>
+  <h1>VLSI Logic Gate Simulator</h1>
+  <p>Learn digital electronics through interactive experiments. Change inputs, observe outputs and understand logic gates.</p>
+</section>
+
+<main class="container">
+
+  <h2 class="section-title">01. <span>Logic Gate Experiment</span></h2>
+
+  <section class="card">
+    <h3>Select Your Logic Gate</h3>
+    <p class="muted">Choose a gate to start your experiment.</p>
+
+    <select id="gateSelect">
+      <option value="AND">AND Gate</option>
+      <option value="OR">OR Gate</option>
+      <option value="NOT">NOT Gate</option>
+      <option value="NAND">NAND Gate</option>
+      <option value="NOR">NOR Gate</option>
+      <option value="XOR">XOR Gate</option>
+      <option value="XNOR">XNOR Gate</option>
+    </select>
+
+    <h3>Input Controls</h3>
+    <div class="switches">
+      <div class="switch-box">
+        <p>INPUT A</p>
+        <button class="switch" id="switchA"
+          aria-label="Toggle input A" aria-pressed="false">
+          <span></span>
+        </button>
+        <div class="switch-value" id="valueA">0</div>
+      </div>
+
+      <div class="switch-box" id="inputBBox">
+        <p>INPUT B</p>
+        <button class="switch" id="switchB"
+          aria-label="Toggle input B" aria-pressed="false">
+          <span></span>
+        </button>
+        <div class="switch-value" id="valueB">0</div>
+      </div>
+    </div>
+
+    <div class="output">
+      <div class="muted">OUTPUT INDICATOR</div>
+      <div class="led" id="led"></div>
+      <div class="output-value" id="outputValue">0</div>
+      <div class="muted" id="outputStatus">LED OFF</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Gate Information</h3>
+    <h2 id="gateName" style="color:var(--cyan)">AND Gate</h2>
+    <p class="formula" id="formula">Y = A · B</p>
+    <p id="description" class="muted">
+      AND gate produces output 1 only when both inputs are 1.
+    </p>
+    <div class="info" id="example">
+      Example: Both switches must be ON to turn ON the output LED.
+    </div>
+  </section>
+
+  <h2 class="section-title">02. <span>Live Truth Table</span></h2>
+
+  <section class="card">
+    <p class="muted">The highlighted row represents your current inputs.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="truthTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2 class="section-title">03. <span>Explore Logic Gates</span></h2>
+
+  <section class="card">
+    <div class="gate-grid">
+      <div class="gate-item"><strong>AND</strong><br><span class="muted">A · B</span></div>
+      <div class="gate-item"><strong>OR</strong><br><span class="muted">A + B</span></div>
+      <div class="gate-item"><strong>NOT</strong><br><span class="muted">A̅</span></div>
+      <div class="gate-item"><strong>NAND</strong><br><span class="muted">(A · B)̅</span></div>
+      <div class="gate-item"><strong>NOR</strong><br><span class="muted">(A + B)̅</span></div>
+      <div class="gate-item"><strong>XOR</strong><br><span class="muted">A ⊕ B</span></div>
+      <div class="gate-item"><strong>XNOR</strong><br><span class="muted">(A ⊕ B)̅</span></div>
+    </div>
+  </section>
+
+  <h2 class="section-title">04. <span>What You Will Learn</span></h2>
+
+  <section class="card">
+    <p>✓ Understand binary inputs (0 and 1).</p>
+    <p>✓ Study basic logic gate operations.</p>
+    <p>✓ Generate and verify truth tables.</p>
+    <p>✓ Understand Boolean expressions.</p>
+    <p>✓ Connect digital logic concepts to VLSI design.</p>
+  </section>
+
+  <section class="card">
+    <h3>Next Experiments</h3>
+    <p class="muted">More practical modules are planned for BSNP Tech.</p>
+    <div class="gate-grid">
+      <div class="gate-item">CMOS Inverter</div>
+      <div class="gate-item">Half Adder</div>
+      <div class="gate-item">Full Adder</div>
+      <div class="gate-item">Multiplexer</div>
+      <div class="gate-item">Flip-Flops</div>
+      <div class="gate-item">Verilog HDL</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>BSNP TECH</strong><br>
+  Learn · Build · Grow<br>
+  © 2026 BSNP Tech. All rights reserved.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const gates = {
+  AND: {
+    formula:"Y = A · B",
+    description:"AND gate produces output 1 only when both inputs are 1.",
+    example:"Both switches must be ON to turn ON the output LED.",
+    calculate:(a,b)=>a & b
+  },
+  OR: {
+    formula:"Y = A + B",
+    description:"OR gate produces output 1 when at least one input is 1.",
+    example:"Either switch or both switches can turn ON the LED.",
+    calculate:(a,b)=>a | b
+  },
+  NOT: {
+    formula:"Y = A̅",
+    description:"NOT gate reverses the input. Input 0 gives output 1 and input 1 gives output 0.",
+    example:"The output is always the opposite of input A.",
+    calculate:(a,b)=>1-a
+  },
+  NAND: {
+    formula:"Y = (A · B)̅",
+    description:"NAND is the opposite of AND. Output becomes 0 only when both inputs are 1.",
+    example:"The LED turns OFF only when both inputs are ON.",
+    calculate:(a,b)=>1-(a & b)
+  },
+  NOR: {
+    formula:"Y = (A + B)̅",
+    description:"NOR is the opposite of OR. Output is 1 only when both inputs are 0.",
+    example:"The LED turns ON only when both switches are OFF.",
+    calculate:(a,b)=>1-(a | b)
+  },
+  XOR: {
+    formula:"Y = A ⊕ B",
+    description:"XOR produces output 1 when the two inputs are different.",
+    example:"Only one switch should be ON.",
+    calculate:(a,b)=>a ^ b
+  },
+  XNOR: {
+    formula:"Y = (A ⊕ B)̅",
+    description:"XNOR produces output 1 when both inputs are equal.",
+    example:"Both switches should have the same value.",
+    calculate:(a,b)=>1-(a ^ b)
+  }
+};
+
+let A=0, B=0;
+
+function output(gate,a,b){
+  return gates[gate].calculate(a,b);
+}
+
+function update(){
+  const gate=$("gateSelect").value;
+  const info=gates[gate];
+  const result=output(gate,A,B);
+
+  $("valueA").textContent=A;
+  $("valueB").textContent=B;
+  $("switchA").classList.toggle("on",!!A);
+  $("switchB").classList.toggle("on",!!B);
+  $("switchA").setAttribute("aria-pressed",String(!!A));
+  $("switchB").setAttribute("aria-pressed",String(!!B));
+
+  $("inputBBox").style.display=gate==="NOT"?"none":"block";
+
+  $("outputValue").textContent=result;
+  $("led").classList.toggle("on",!!result);
+  $("outputStatus").textContent=result?"LED ON":"LED OFF";
+
+  $("gateName").textContent=gate+" Gate";
+  $("formula").textContent=info.formula;
+  $("description").textContent=info.description;
+  $("example").textContent=info.example;
+
+  renderTable(gate);
+}
+
+function renderTable(gate){
+  const inputs=gate==="NOT"?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+
+  $("tableHead").innerHTML=gate==="NOT"
+    ?"<tr><th>A</th><th>Y</th></tr>"
+    :"<tr><th>A</th><th>B</th><th>Y</th></tr>";
+
+  $("truthTable").innerHTML=inputs.map(row=>{
+    const a=row[0], b=row[1]??0;
+    const y=output(gate,a,b);
+    const active=a===A && (gate==="NOT" || b===B);
+    return `<tr class="${active?"highlight":""}">
+      <td>${a}</td>
+      ${gate==="NOT"?"":`<td>${b}</td>`}
+      <td>${y}</td>
+    </tr>`;
+  }).join("");
+}
+
+$("switchA").addEventListener("click",()=>{A=1-A;update()});
+$("switchB").addEventListener("click",()=>{B=1-B;update()});
+$("gateSelect").addEventListener("change",update);
+
+update();
+</script>
+
+</body>
+</html>
